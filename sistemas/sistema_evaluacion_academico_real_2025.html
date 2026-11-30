@@ -1329,33 +1329,107 @@ const JERARQUIA = "Profesor Asistente";
 const GOOGLE_APPS_SCRIPT_URL = "PENDIENTE: pegar aquí la URL del despliegue 2025";
 
 /* Caso real: Mohammadhosein Sabzalian, Depto. de Ingeniería Mecánica,
-   Profesor Asistente, período 2025.
+   Profesor Asistente, período 2025. Transcrito desde el Convenio de
+   Desempeño real de la Facultad (planilla "EVALUACIÓN HOSEIN SABZALIAN
+   2025.xlsx"), usando los nombres de actividad del catálogo oficial.
 
-   PENDIENTE: este archivo es una plantilla vacía para el período 2025.
-   Las áreas y la guía orientadora se mantienen (no cambian según el año),
-   pero los compromisos, horas (hc/hr) y evidencias quedan en blanco hasta
-   que se reciba el Convenio de Desempeño 2025 (Excel) y los documentos de
-   respaldo correspondientes. Al cargarlos, seguir el mismo procedimiento
-   usado para 2024: transcribir actividades con los nombres del catálogo
-   oficial, y calcular hc/hr con la fórmula institucional:
-   horas_semana_equivalente = (horas/año + horas/semana_promedio × 36) / 44. */
+   hc/hr por actividad calculados con la fórmula institucional verificada
+   en esta misma planilla (columna "HORAS EQ. SEMANALES REALIZADAS" y fila
+   "HORAS SEMANALES EQUIVALENTES" del resumen por área):
+     horas_anuales = (hrs/semana S1 + hrs/semana S2) × 18
+                      + hrs/semestre S1 + hrs/semestre S2
+     hc o hr = horas_anuales / 44
+   Validada actividad por actividad contra los valores crudos del Excel;
+   la suma de hc/hr por actividad reconstruye el total de hc/hr del área
+   con una diferencia de ~0,1-0,2 h (redondeo de cada actividad a un
+   decimal), igual que en 2024.
+
+   Perfeccionamiento quedó con compromiso y ejecución en cero este período
+   (no aparece ninguna actividad en la planilla) y por eso se excluye del
+   arreglo AREAS, igual que las áreas sin actividad en 2024.
+
+   Evidencias: 5 de los 11 documentos recibidos son exactamente los mismos
+   archivos ya cargados en 2024 (constancias/reportes de docencia e
+   informes de adjudicación DICYT), porque son reportes acumulativos o
+   cartas de proyectos plurianuales que se vuelven a citar cada año. */
 const AREAS = [
- {area:"Docencia", hc:0, hr:0,
-  compromisos:[],
+ {area:"Docencia", hc:18.5, hr:24.3,
+  compromisos:[
+   {act:"Docencia directa frente a alumnos (N° créditos T-E)",
+    res:"Primer semestre: docencia realizada en ICM (14 h) y Magíster (5 h). Segundo semestre: docencia realizada en ICM (14 h) y Magíster (5 h).",
+    ev:[
+      {nombre:"PDF · Constancia de asignaturas dictadas (Magíster DIMEC)", archivo:"evidencias_sabzalian_2025/docencia_constancia_asignaturas_magister.pdf"},
+      {nombre:"PDF · Reporte asignaturas transversales en inglés (DIMEC)", archivo:"evidencias_sabzalian_2025/docencia_reporte_asignaturas_transversales.pdf"},
+      {nombre:"PDF · Reporte de docencia efectiva, julio 2025 (DIMEC)", archivo:"evidencias_sabzalian_2025/docencia_reporte_docencia_efectiva.pdf"}
+    ],
+    est:"cumplido", hc:9.8, hr:15.5},
+   {act:"Preparación de clases", res:"Actividad recurrente asociada a la docencia directa comprometida.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:3.3, hr:3.3},
+   {act:"Preparación de pruebas", res:"Actividad recurrente asociada a la evaluación de los cursos dictados.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:0.3, hr:0.3},
+   {act:"Preparación guías de ejercicios", res:"Actividad recurrente asociada a la docencia comprometida.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:0.2, hr:0.2},
+   {act:"Preparación de apuntes", res:"Incluye preparación de codificación en Matlab para proyectos de asignatura.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:0.7, hr:0.7},
+   {act:"Corrección de informes y trabajos", res:"Actividad recurrente asociada a la evaluación de los cursos dictados.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:0.4, hr:0.4},
+   {act:"Atención de alumnos por internet", res:"Atención mediante grupo de WhatsApp y correo electrónico.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:0.3, hr:0.3},
+   {act:"Atención personalizada de alumnos", res:"Actividad recurrente asociada a la docencia comprometida.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:3.3, hr:3.3},
+   {act:"Otras actividades", res:"Elaboración de programas de asignatura.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:0.4, hr:0.4}
+  ],
   guia:{fuente:"Anexo II · Guía Orientadora de Actividades y Evidencias en Docencia — 8. Profesor Asistente, Área Docencia",
    perfil:"El Profesor Asistente debe evidenciar incorporación activa, eficiente y progresivamente autónoma al quehacer docente. Su desempeño esperado se centra en la ejecución responsable de docencia de pregrado, elaboración de material docente, guía de trabajos o actividades formativas y colaboración en programas o planes de estudio.",
    normativo:"El Decreto 26 establece que al Profesor Asistente le corresponde participar activa y autónomamente en la ejecución de actividades académicas. En docencia, sus funciones incluyen dictar asignaturas de los planes de estudio, colaborar en cursos de postgrado y postítulo, elaborar material docente, guiar tesis de grado o trabajos de titulación y colaborar en la elaboración de planes y programas de estudio.",
    actividades:"Docencia directa frente a alumnos y docencia de laboratorio, principalmente en pregrado; preparación de clases, pruebas, controles, guías y apuntes; corrección de pruebas, controles, informes y trabajos; atención de estudiantes por internet, personalizada y en programas de tutorías; guía de memorias de título, corrección de trabajos de titulación y supervisión de prácticas; colaboración en el diseño, preparación y actualización de programas de estudio; evaluación de informes de práctica y otras actividades docentes aplicadas."}},
- {area:"Investigación y desarrollo", hc:0, hr:0,
-  compromisos:[],
+ {area:"Investigación y desarrollo", hc:25.4, hr:31.0,
+  compromisos:[
+   {act:"Elaboración de proyectos de investigación y desarrollo", res:"Incluye postulación a fondos Fondecyt, FONDEF y otros concursos ANID.",
+    ev:[
+      {nombre:"PDF · Certificado de recepción, Fondecyt de Iniciación en Investigación 2026", archivo:"evidencias_sabzalian_2025/investigacion_postulacion_fondecyt_iniciacion_2026.pdf"},
+      {nombre:"PDF · Certificado de recepción, Concurso Investigación Tecnológica 2025 (ANID)", archivo:"evidencias_sabzalian_2025/investigacion_postulacion_anid_investigacion_tecnologica.pdf"}
+    ],
+    est:"cumplido", hc:7.4, hr:9.8},
+   {act:"Proyectos de investigación o desarrollo de interés departamental", res:"DICYT Regular y DICYT Postdoctorado (proyectos plurianuales, en ejecución).",
+    ev:[
+      {nombre:"PDF · Oficio DICYT N°270 — adjudicación proyecto DICYT Regular (pez-Robot)", archivo:"evidencias_sabzalian_2025/investigacion_dicyt_regular_adjudicacion.pdf"},
+      {nombre:"PDF · Oficio DICYT N°307 — adjudicación proyecto DICYT Postdoctorado", archivo:"evidencias_sabzalian_2025/investigacion_dicyt_postdoc_adjudicacion.pdf"}
+    ],
+    est:"cumplido", hc:3.3, hr:3.3},
+   {act:"Gestión administrativa y desarrollo de proyectos", res:"DICYT Regular.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:1.6, hr:1.6},
+   {act:"Elaboración de productos de los proyectos de investigación", res:"Proyecto PEZ ROBOT.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:1.6, hr:1.6},
+   {act:"Guías de memorias de título (2 hr./semana/tema)", res:"Estudiantes de Magíster.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:3.3, hr:3.3},
+   {act:"Otras actividades", res:"Publicaciones derivadas del trabajo de investigación.",
+    ev:[
+      {nombre:"PDF · Artículo, Energy Science & Engineering (2025)", archivo:"evidencias_sabzalian_2025/investigacion_articulo_energy_science_engineering.pdf"},
+      {nombre:"PDF · Artículo, ISA Transactions (2025, autor único)", archivo:"evidencias_sabzalian_2025/investigacion_articulo_isa_transactions.pdf"}
+    ],
+    est:"cumplido", hc:3.3, hr:4.9},
+   {act:"Otras actividades", res:"Capítulo de libro.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:3.3, hr:4.9},
+   {act:"Otras actividades", res:"Implementación y montaje de laboratorio de Complex Dynamics Systems and Control.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:1.6, hr:1.6},
+   {act:"Otras actividades", res:"Arbitraje de artículos para revistas científicas (actividad no asociada a horas comprometidas en el convenio 2025).",
+    ev:[
+      {nombre:"PDF · Reviewer Certificate, Journal of Control, Automation and Electrical Systems (2025)", archivo:"evidencias_sabzalian_2025/investigacion_reviewer_journal_control_automation.pdf"},
+      {nombre:"PDF · Reviewer Certificate, Physics of Fluids — AIP Publishing (2025)", archivo:"evidencias_sabzalian_2025/investigacion_reviewer_physics_of_fluids.pdf"}
+    ],
+    est:"cumplido", hc:0, hr:0}
+  ],
   guia:{fuente:"Anexo III · Guía Orientadora de Actividades y Evidencias en Investigación y Desarrollo — C. Profesor Asistente, Área Investigación y Desarrollo",
    perfil:"El Profesor Asistente debe evidenciar participación activa, eficiente y progresivamente autónoma en investigación y desarrollo. Su desempeño esperado se centra en formular, dirigir o participar en trabajos de investigación, publicar en revistas de su especialidad, presentar resultados en congresos y consolidar progresivamente una línea de trabajo propia o colaborativa.",
    normativo:"El Decreto 26 establece que el Profesor Asistente participa activa y autónomamente en la ejecución de actividades académicas. En investigación, le corresponde presentar, dirigir o participar en trabajos de investigación, publicar trabajos en revistas de su especialidad y presentar trabajos en congresos u otros eventos de naturaleza semejante.",
    actividades:"Formulación de proyectos (PID-VRA, DICYT-VRIIC, FIU-VRIIC, ANID, CORFO, GORE, entre otros); ejecución como responsable inicial, coinvestigador o colaborador; producción de artículos, capítulos y otros productos de investigación asociados a su especialidad; participación en resultados aplicados o de transferencia cuando corresponda al área disciplinar; participación en la organización de encuentros científico-tecnológicos o jornadas de investigación."}},
- {area:"Administración académica", hc:0, hr:0,
-  compromisos:[], guia:null},
- {area:"Perfeccionamiento", hc:0, hr:0,
-  compromisos:[], guia:null}
+ {area:"Administración académica", hc:0.3, hr:0.3,
+  compromisos:[
+   {act:"Consejo Departamental", res:"Participación en sesión de Consejo Departamental, un miércoles al mes por 1,5 horas cada vez.",
+    ev:["Pendiente: evidencia documental"], est:"cumplido", hc:0.3, hr:0.3}
+  ], guia:null}
 ];
 
 const CIRCUNSTANCIAS_DECLARADAS = [];
